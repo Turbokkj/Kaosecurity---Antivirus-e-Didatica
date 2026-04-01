@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kaosecurity - Ética Digital & Cibersegurança</title>
+    <link rel="icon" type="image/png" href="https://i.postimg.cc/g09wfHw6/image-0.png">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --primary-light: #60a5fa;
+            --secondary: #0f172a;
+            --accent: #06b6d4;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --destructive: #ef4444;
+            --background: #f8fafc;
+            --foreground: #0f172a;
+            --card: #ffffff;
+            --border: #e2e8f0;
+            --muted: #f1f5f9;
+            --muted-foreground: #64748b;
+            --radius: 12px;
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background-color: var(--background);
+            color: var(--foreground);
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* Navigation */
+        nav {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            height: 72px;
+            display: flex;
+            align-items: center;
+        }
+
+        nav .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+            color: var(--foreground);
+            font-weight: 800;
+            font-size: 1.25rem;
+            letter-spacing: -0.025em;
+        }
+
+        .logo img {
+            height: 40px;
+            width: auto;
+            border-radius: 8px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .nav-btn {
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius);
+            text-decoration: none;
+            color: var(--muted-foreground);
+            font-weight: 500;
+            font-size: 0.9375rem;
+            transition: all 0.2s;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+        }
+
+        .nav-btn:hover {
+            color: var(--primary);
+            background: var(--muted);
+        }
+
+        .nav-btn.active {
+            color: var(--primary);
+            background: rgba(37, 99, 235, 0.1);
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.75rem 1.5rem;
+            border-radius: var(--radius);
+            font-weight: 600;
+            font-size: 0.9375rem;
+            transition: all 0.2s;
+            cursor: pointer;
+            border: none;
+            gap: 0.5rem;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+        }
+
+        .btn-outline {
+            background: white;
+            color: var(--foreground);
+            border: 1px solid var(--border);
+        }
+
+        .btn-outline:hover {
+            background: var(--muted);
+            border-color: var(--muted-foreground);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 6rem 0;
+            text-align: center;
+            background: radial-gradient(circle at top center, rgba(37, 99, 235, 0.05) 0%, transparent 70%);
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 100px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow);
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            line-height: 1.1;
+            letter-spacing: -0.04em;
+            margin-bottom: 1.5rem;
+            color: var(--secondary);
+        }
+
+        .hero h1 span {
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--muted-foreground);
+            max-width: 640px;
+            margin: 0 auto 2.5rem;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        /* Features */
+        .features {
+            padding: 4rem 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.25rem;
+            font-weight: 800;
+            letter-spacing: -0.025em;
+            margin-bottom: 1rem;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 2rem;
+            transition: all 0.3s;
+            box-shadow: var(--shadow);
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary-light);
+        }
+
+        .card-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--muted);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Downloads Section */
+        .downloads {
+            padding: 4rem 0;
+            background: var(--muted);
+            border-radius: 24px;
+            margin: 4rem 0;
+        }
+
+        .download-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .download-card {
+            background: white;
+            padding: 2rem;
+            border-radius: var(--radius);
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: transform 0.2s;
+        }
+
+        .download-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .download-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .download-card h3 {
+            margin-bottom: 0.5rem;
+            font-size: 1.25rem;
+        }
+
+        .download-card p {
+            color: var(--muted-foreground);
+            font-size: 0.875rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Dashboard */
+        .page { display: none; padding: 2rem 0; }
+        .page.active { display: block; }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+        }
+
+        .stat-label {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--muted-foreground);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .stat-value {
+            font-size: 1.875rem;
+            font-weight: 700;
+            color: var(--foreground);
+        }
+
+        /* Modules */
+        .module-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .module-card {
+            background: white;
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            overflow: hidden;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .module-card:hover {
+            box-shadow: var(--shadow-lg);
+            transform: scale(1.02);
+        }
+
+        .module-banner {
+            height: 120px;
+            background: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: white;
+        }
+
+        .module-info {
+            padding: 1.5rem;
+        }
+
+        .progress-container {
+            height: 8px;
+            background: var(--muted);
+            border-radius: 4px;
+            margin: 1rem 0;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: var(--primary);
+            transition: width 0.5s ease;
+        }
+
+        /* Duolingo Learning Path */
+        .learning-path {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2rem;
+            padding: 2rem 0;
+        }
+
+        .unit-header {
+            width: 100%;
+            background: var(--primary);
+            color: white;
+            padding: 1.5rem;
+            border-radius: var(--radius);
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .unit-header p {
+            font-weight: 800;
+            opacity: 0.8;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+        }
+
+        .unit-header h2 {
+            font-size: 1.5rem;
+        }
+
+        .module-node {
+            width: 80px;
+            height: 80px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+            cursor: pointer;
+            position: relative;
+            box-shadow: 0 6px 0 var(--primary-dark);
+            transition: transform 0.1s;
+        }
+
+        .module-node:active {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 var(--primary-dark);
+        }
+
+        .module-node.locked {
+            background: #e5e5e5;
+            box-shadow: 0 6px 0 #afafaf;
+            cursor: not-allowed;
+        }
+
+        .module-node::after {
+            content: attr(data-title);
+            position: absolute;
+            top: 100%;
+            margin-top: 1rem;
+            font-weight: 800;
+            white-space: nowrap;
+            color: var(--foreground);
+            font-size: 0.9rem;
+        }
+
+        /* Quiz Overlay */
+        #quiz-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: white;
+            z-index: 1000;
+            display: none;
+            flex-direction: column;
+        }
+
+        .quiz-header {
+            padding: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .close-quiz-btn {
+            background: none;
+            border: none;
+            font-size: 2rem;
+            cursor: pointer;
+            color: var(--muted-foreground);
+        }
+
+        .progress-bar-bg {
+            flex-grow: 1;
+            height: 16px;
+            background: var(--border);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background: var(--primary);
+            width: 0%;
+            transition: width 0.3s;
+        }
+
+        .quiz-content {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            max-width: 600px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .question-text {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .options-grid {
+            display: grid;
+            gap: 1rem;
+            width: 100%;
+        }
+
+        .option-btn {
+            padding: 1rem 1.5rem;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            background: white;
+            font-family: inherit;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.2s;
+            box-shadow: 0 4px 0 var(--border);
+        }
+
+        .option-btn:hover { background: var(--muted); }
+        .option-btn.selected {
+            border-color: var(--primary);
+            background: rgba(37, 99, 235, 0.1);
+            box-shadow: 0 4px 0 var(--primary);
+        }
+
+        .quiz-footer {
+            padding: 2rem;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify(center);
+        }
+
+        .check-btn {
+            width: 100%;
+            max-width: 400px;
+            padding: 1rem;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.2rem;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 4px 0 var(--primary-dark);
+        }
+
+        .check-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .feedback-bar {
+            position: fixed;
+            bottom: 0; left: 0; right: 0;
+            padding: 2rem;
+            display: none;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1001;
+            font-weight: 800;
+            font-size: 1.2rem;
+        }
+
+        .feedback-bar.correct { background: #d7ffb8; color: #58a700; }
+        .feedback-bar.wrong { background: #ffdfe0; color: #ea2b2b; }
+
+        /* Footer */
+        footer {
+            padding: 4rem 0;
+            border-top: 1px solid var(--border);
+            background: white;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .footer-links a {
+            text-decoration: none;
+            color: var(--muted-foreground);
+            font-size: 0.875rem;
+            transition: color 0.2s;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .hero-btns { flex-direction: column; }
+            .footer-content { flex-direction: column; gap: 2rem; text-align: center; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="container">
+            <a href="#" class="logo" onclick="showPage('home')">
+                <img src="https://i.postimg.cc/g09wfHw6/image-0.png" alt="Kaosecurity Logo">
+                Kaosecurity
+            </a>
+            <div class="nav-links">
+                <button class="nav-btn active" data-page="home" onclick="showPage('home')">Início</button>
+                <button class="nav-btn" data-page="dashboard" onclick="showPage('dashboard')">Módulos</button>
+                <button class="nav-btn" data-page="downloads" onclick="showPage('downloads')">Downloads</button>
+                <a href="#" class="btn btn-primary" style="padding: 0.5rem 1rem;">Entrar</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div id="home-page" class="page active">
+            <section class="hero">
+                <div class="hero-badge">
+                    <span>✨</span> Nova plataforma de aprendizado
+                </div>
+                <h1>Aprenda <span>Cibersegurança</span> de forma ética</h1>
+                <p>Domine as ferramentas e conceitos necessários para proteger o mundo digital. Do básico ao avançado, com prática real.</p>
+                <div class="hero-btns">
+                    <button class="btn btn-primary" onclick="showPage('dashboard')">Começar Agora</button>
+                    <button class="btn btn-outline" onclick="showPage('downloads')">Baixar Aplicativos</button>
+                </div>
+            </section>
+
+            <section class="features">
+                <div class="section-header">
+                    <h2>Por que a Kaosecurity?</h2>
+                </div>
+                <div class="grid">
+                    <div class="card">
+                        <div class="card-icon">🛡️</div>
+                        <h3>Ética em Primeiro Lugar</h3>
+                        <p>Aprenda a usar suas habilidades para o bem e proteja infraestruturas críticas.</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">💻</div>
+                        <h3>Prática Real</h3>
+                        <p>Laboratórios virtuais e ferramentas reais para você testar seus conhecimentos.</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">🏆</div>
+                        <h3>Certificação</h3>
+                        <p>Ganhe certificados reconhecidos ao completar nossos módulos avançados.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <div id="downloads-page" class="page">
+            <section class="section-header">
+                <h2>Nossas Ferramentas</h2>
+                <p>Baixe nossos aplicativos para levar seu aprendizado e proteção para qualquer lugar.</p>
+            </section>
+
+            <div class="downloads">
+                <div class="container">
+                    <div class="download-grid">
+                        <div class="download-card">
+                            <span class="download-icon">📱</span>
+                            <h3>App Mobile (iOS & Android)</h3>
+                            <p>Plataforma de aprendizado + Antivírus integrado para seu smartphone.</p>
+                            <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                                <a href="#" class="btn btn-primary">Baixar para iOS</a>
+                                <a href="#" class="btn btn-outline">Baixar para Android</a>
+                            </div>
+                        </div>
+
+                        <div class="download-card">
+                            <span class="download-icon">🛡️</span>
+                            <h3>Antivírus Desktop (.exe)</h3>
+                            <p>Proteção avançada e ferramentas de análise para Windows.</p>
+                            <a href="#" class="btn btn-primary">Baixar Antivírus (.exe)</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="dashboard-page" class="page">
+            <div class="section-header" style="text-align: left; margin-bottom: 2rem;">
+                <h2>Seu Progresso</h2>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-label">🔥 Sequência</div>
+                    <div class="stat-value" id="streak-val">5</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">❤️ Energia</div>
+                    <div class="stat-value" id="energy-val">5</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">💎 Gemas</div>
+                    <div class="stat-value" id="gems-val">450</div>
+                </div>
+            </div>
+
+            <div class="learning-path">
+                <div class="unit-header">
+                    <p>Unidade 1</p>
+                    <h2>Cibersegurança na Pandemia</h2>
+                </div>
+
+                <div class="module-node node-1" data-title="Introdução" onclick="startQuiz(0)">🛡️</div>
+                <div class="module-node node-2" data-title="Resiliência" onclick="startQuiz(1)">💻</div>
+                <div class="module-node node-3" data-title="Phishing" onclick="startQuiz(2)">🎣</div>
+                <div class="module-node node-4" data-title="Privacidade" onclick="startQuiz(3)">🔐</div>
+            </div>
+        </div>
+    </main>
+
+    <div id="quiz-overlay">
+        <div class="quiz-header">
+            <button class="close-quiz-btn" onclick="closeQuiz()">✕</button>
+            <div class="progress-bar-bg">
+                <div id="quiz-progress" class="progress-bar-fill"></div>
+            </div>
+            <div style="font-weight: 800; white-space: nowrap;">❤️ <span id="quiz-energy-val">5</span></div>
+        </div>
+
+        <div class="quiz-content">
+            <div id="question-container">
+                <p class="question-text" id="q-text">Carregando pergunta...</p>
+                <div class="options-grid" id="options-grid">
+                    </div>
+            </div>
+        </div>
+
+        <div class="quiz-footer">
+            <button class="check-btn" id="check-btn" onclick="checkAnswer()" disabled>VERIFICAR</button>
+        </div>
+
+        <div id="feedback-bar" class="feedback-bar">
+            <div id="feedback-msg" style="font-weight: 800; font-size: 1.2rem;">Muito bem!</div>
+            <button class="check-btn" style="max-width: 150px; padding: 0.5rem 1rem; font-size: 1rem;" onclick="nextQuestion()">CONTINUAR</button>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-links">
+                    <a href="#">Privacidade</a>
+                    <a href="#">Termos de Uso</a>
+                    <a href="#">Suporte</a>
+                </div>
+                <p style="font-size: 0.875rem; color: var(--muted-foreground)">&copy; 2026 Kaosecurity</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // State
+        let state = {
+            energy: 5,
+            streak: 5,
+            gems: 450,
+            currentQuiz: null,
+            currentQuestionIdx: 0,
+            selectedOption: null,
+            quizQuestions: [],
+            wrongQuestions: []
+        };
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            const targetPage = document.getElementById(pageId + '-page');
+            if (targetPage) targetPage.classList.add('active');
+            
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.page === pageId);
+            });
+
+            window.scrollTo(0, 0);
+        }
+
+        function startQuiz(idx) {
+            if (state.energy <= 0) {
+                alert("Você está sem energia! Espere ela recarregar.");
+                return;
+            }
+            state.currentQuiz = quizzes[idx];
+            state.currentQuestionIdx = 0;
+            state.wrongQuestions = [];
+            // Cria uma cópia das questões para poder adicionar as erradas ao final
+            state.quizQuestions = JSON.parse(JSON.stringify(state.currentQuiz.questions));
+            document.getElementById('quiz-overlay').style.display = 'flex';
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            const q = state.quizQuestions[state.currentQuestionIdx];
+            document.getElementById('q-text').innerText = q.q;
+            const grid = document.getElementById('options-grid');
+            grid.innerHTML = '';
+            state.selectedOption = null;
+            document.getElementById('feedback-bar').style.display = 'none';
+            document.getElementById('check-btn').style.display = 'block';
+            document.getElementById('check-btn').disabled = true;
+
+            q.options.forEach((opt, i) => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.innerText = opt;
+                btn.onclick = () => selectOption(i, btn);
+                grid.appendChild(btn);
+            });
+
+            const progress = (state.currentQuestionIdx / state.quizQuestions.length) * 100;
+            document.getElementById('quiz-progress').style.width = progress + '%';
+            document.getElementById('quiz-energy-val').innerText = state.energy;
+        }
+
+        function selectOption(idx, btn) {
+            state.selectedOption = idx;
+            document.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
+            btn.classList.add('selected');
+            document.getElementById('check-btn').disabled = false;
+        }
+
+        function checkAnswer() {
+            if (state.selectedOption === null) return;
+
+            const q = state.quizQuestions[state.currentQuestionIdx];
+            const isCorrect = state.selectedOption === q.correct;
+            const feedback = document.getElementById('feedback-bar');
+            const msg = document.getElementById('feedback-msg');
+
+            document.getElementById('check-btn').style.display = 'none';
+            feedback.style.display = 'flex';
+
+            if (isCorrect) {
+                feedback.className = 'feedback-bar correct';
+                msg.innerText = '✓ Muito bem! Resposta correta.';
+                state.gems += 10;
+            } else {
+                feedback.className = 'feedback-bar wrong';
+                msg.innerText = '✗ Ops! A resposta correta era: ' + q.options[q.correct];
+                state.energy--;
+                // Adiciona a questão errada ao final da lista para tentar novamente
+                state.quizQuestions.push(JSON.parse(JSON.stringify(q)));
+                updateStats();
+            }
+        }
+
+        function nextQuestion() {
+            state.currentQuestionIdx++;
+            if (state.currentQuestionIdx >= state.quizQuestions.length || state.energy <= 0) {
+                closeQuiz();
+                if (state.energy <= 0) alert("Fim de jogo! Você perdeu toda a energia.");
+                else alert("Parabéns! Você completou o módulo e ganhou gemas!");
+            } else {
+                loadQuestion();
+            }
+        }
+
+        function closeQuiz() {
+            document.getElementById('quiz-overlay').style.display = 'none';
+            updateStats();
+        }
+
+        function updateStats() {
+            document.getElementById('energy-val').innerText = state.energy;
+            document.getElementById('streak-val').innerText = state.streak;
+            document.getElementById('gems-val').innerText = state.gems;
+            document.getElementById('quiz-energy-val').innerText = state.energy;
+        }
+
+        // Auto-recover energy every 5 mins (simulated)
+        setInterval(() => {
+            if (state.energy < 5) {
+                state.energy++;
+                updateStats();
+            }
+        }, 300000);
+
+        updateStats();
+    </script>
+</body>
+</html>
